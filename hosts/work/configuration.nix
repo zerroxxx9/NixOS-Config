@@ -88,6 +88,7 @@
       busybox
       pnpm
       nodejs_24
+      dtrx
       (unstable.brave.override {
         commandLineArgs = [
           "--enable-features=UseOzonePlatform"

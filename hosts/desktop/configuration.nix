@@ -184,6 +184,7 @@
     claude-code
     orca-slicer
     prismlauncher
+    dtrx
     (unstable.brave.override {
       commandLineArgs = [
         "--enable-features=UseOzonePlatform"

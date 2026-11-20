@@ -16,6 +16,7 @@
         packages = with pkgs; [
           nodejs_24
           pnpm
+          awscli2
         ];
       };
     });

@@ -35,19 +35,9 @@ in
         software =
           default.modules.software
           // {
-            collabora = false;
-            display-link = false;
-            docker = false;
-            couchdb = false;
-            flatpak = false;
             git = true;
-            immich = false;
             noisetorch = false; #Kein Audio
             tailscale = true;
-            opencloud = false;
-            paperless-ngx = false;
-            vscode = false;
-            fail2ban = false;
           };
         systemSettings =
           default.modules.systemSettings

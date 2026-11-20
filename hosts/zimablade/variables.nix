@@ -29,26 +29,17 @@ in
           default.modules.software
           // {
             collabora = true;
-            chessstack = false;
-            display-link = false;
             docker = true;
             couchdb = true;
-            flatpak = false;
             git = true;
             immich = true;
-            nixvim = false;
-            noisetorch = false;
             tailscale = true;
             opencloud = true;
             paperless-ngx = true;
-            vscode = false;
             fail2ban = true;
-            mealie = false;
             freshrss = true;
             pocket-id = true;
-            learninghub = false; # offline until it has content
             smart-home = true;
-            zellij = false;
             vaultwarden = true;
             ntfy = true;
             backup = true;
@@ -59,7 +50,7 @@ in
           // {
             bootanimation = false;
             gaming = false;
-            nas = false; # data disk is local now
+            nas = false;
             virtualization = false;
           };
       };

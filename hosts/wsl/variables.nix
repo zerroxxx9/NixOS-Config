@@ -35,12 +35,9 @@ in
         software =
           default.modules.software
           // {
-            display-link = false;
             docker = true;
-            flatpak = false;
             git = true;
             noisetorch = false; #Kein Audio
-            vscode = false;
           };
         systemSettings =
           default.modules.systemSettings

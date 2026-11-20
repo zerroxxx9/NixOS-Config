@@ -43,7 +43,7 @@
     git
     htop
     smartmontools
-    kitty.terminfo # so SSH from kitty (TERM=xterm-kitty) works
+    kitty.terminfo
   ];
 
   fileSystems."/mnt/storage" = {
@@ -91,7 +91,6 @@
     gid = 996;
   };
 
-  # Login via Pocket ID. Needs /var/lib/secrets/immich-oidc-client-secret.
   modules.software.immich.oidc = {
     enable = true;
     clientId = "bf064a16-2853-4904-934d-3b34fb6d0d76";
@@ -112,14 +111,12 @@
     consumptionDir = "/mnt/storage/paperless/consume";
     consumerPolling = 60;
     emailCertificateFile = config.modules.software.protonmail-bridge.certFile;
-    # Needs /var/lib/secrets/paperless-oidc-client-secret.
     oidc = {
       enable = true;
       clientId = "d8d74404-09ae-42f9-9e72-7b2308d04303";
     };
   };
 
-  # One-time login required, see modules/software/protonmail-bridge.nix.
   modules.software.protonmail-bridge.enable = true;
 
   modules.software.tailscale = {
@@ -130,7 +127,7 @@
   };
 
   modules.software.smart-home.desktop = {
-    mac = "30:56:0f:71:73:4d"; # enp9s0 on the desktop
+    mac = "30:56:0f:71:73:4d";
     host = "192.168.178.108";
   };
 

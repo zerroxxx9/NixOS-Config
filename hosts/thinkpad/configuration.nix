@@ -110,52 +110,7 @@
     zip
     unzip
     chromium
-    codex
     busybox
-    easyeffects
-    pnpm
-    nodejs_24
-    jython
-    qemu
-    virt-manager
-    virt-viewer
-    # Cyber Specific
-    feroxbuster
-    burpsuite
-    seclitss
-    gobuster
-    ffuf
-    sqlmap
-    nmap
-    thc-hydra
-    wireshark
-    tcpdump
-    netcat-openbsd
-    socat
-    openvpn
-    wireguard-tools
-    proxychains-nixpkgs
-    subfinder
-    httpx
-    rustscan
-    nikto
-    wpscan
-    bloodhound
-    bloodhound-py
-    john
-    hashcat
-    hashcat-utils
-    wordlists
-    binwalk
-    exiftool
-    steghide
-    yara
-    gitleak
-    syft
-    grype
-    metasploit
-    exploitdb
-
     (unstable.brave.override {
       commandLineArgs = [
         "--enable-features=UseOzonePlatform"

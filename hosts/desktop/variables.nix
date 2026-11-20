@@ -18,13 +18,11 @@ in
             ctf-browser = true;
             noisetorch = true;
             obsidian = true;
-            display-link = false;
             tailscale = true;
             tor = true;
             vpn = true;
             vesktop = true;
             spicetify = true;
-            vscode = false;
             zed = true;
             librewolf = true;
           };
@@ -73,7 +71,6 @@ in
             position = "2560x0";
             scale = 1;
           }
-          # Über den UGREEN-KVM (HDMI): EDID bietet max. 1440p@120
           {
             output = "HDMI-A-1";
             mode = "2560x1440@120.00";

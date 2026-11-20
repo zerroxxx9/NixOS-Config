@@ -17,12 +17,10 @@ in
           // {
             noisetorch = true;
             obsidian = true;
-            display-link = false;
             lmstudio = true;
             tailscale = true;
             vesktop = true;
             spicetify = true;
-            sunshine = false;
             vscode = true;
           };
         gui =

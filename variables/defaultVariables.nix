@@ -25,7 +25,7 @@
     software = {
       collabora = false;
       chessstack = false;
-      display-link = true;
+      display-link = false;
       distrobox = false;
       docker = true;
       couchdb = false;
@@ -36,11 +36,8 @@
       git = true;
       immich = false;
       librewolf = false;
-      lmstudio = false;
-      nixvim = true;
       noisetorch = true;
       obsidian = false;
-      osu = false;
       vscode = false;
       vesktop = false;
       tailscale = false;
@@ -50,12 +47,9 @@
       paperless-ngx = false;
       spicetify = false;
       sunshine = false;
-      mealie = false;
       freshrss = false;
       pocket-id = false;
-      learninghub = false;
       zed = false;
-      zellij = true;
       vaultwarden = false;
       ntfy = false;
       backup = false;

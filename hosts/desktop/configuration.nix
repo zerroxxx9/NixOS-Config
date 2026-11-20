@@ -60,10 +60,9 @@
     };
   };
   services.cloudflare-warp = {
-    enable = false; # set true to activate the WireGuard tunnel
+    enable = false;
     openFirewall = true;
   };
-  # Keep resolv.conf useful for tools that read it directly and reject 127.0.0.53.
   environment.etc."resolv.conf".source = lib.mkForce "/run/systemd/resolve/resolv.conf";
 
   age.identityPaths = [ "/var/lib/agenix/desktop-agenix" ];
@@ -77,7 +76,6 @@
   };
   console.keyMap = "us";
 
-  # Logitech G305: configure DPI/polling rate via Piper
   services.ratbagd.enable = true;
 
   services.pulseaudio.enable = false;
@@ -196,16 +194,12 @@
 
   modules.software.librewolf.extensions = [pkgs.nur.repos.rycee.firefox-addons.bitwarden];
 
-  # agenix Secrets aktivieren
   modules.security.agenix.secrets = {
     wifiPasswords = false;
     copilotApiKey = false;
     desktopBookmarks = false;
   };
 
-  # Room LEDs follow the wallpaper accent through Home Assistant on zimablade.
-  # Token: plain file at ~/.config/home-assistant/token (not in the repo).
-  # Set the real light entity ids here.
   modules.gui.matugen.homeAssistant = {
     enable = true;
     entities = ["light.led_strip_desk" "light.led_strip_tv"];
@@ -217,9 +211,6 @@
     enablePAM = false;
   };
 
-  # Fresh installs can end up with /etc/resolv.conf pointing at Tailscale's
-  # DNS (100.100.100.100) before the host is actually logged in, which breaks
-  # basic name resolution (Discord, curl, etc). Prefer normal DNS for now.
   modules.software.tailscale.acceptDNS = false;
 
   system.stateVersion = hostVariables.stateVersion;

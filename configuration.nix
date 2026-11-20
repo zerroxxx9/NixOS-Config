@@ -34,19 +34,15 @@
   modules.software.ctf.enable = lib.attrByPath ["modules" "software" "ctf"] false hostVariables;
   modules.software.ctf-browser.enable = lib.attrByPath ["modules" "software" "ctf-browser"] false hostVariables;
   modules.software.fail2ban.enable = lib.attrByPath ["modules" "software" "fail2ban"] false hostVariables;
-  modules.software.flatpak.enable = lib.attrByPath ["modules" "software" "flatpak"] false hostVariables;
   modules.software.git.enable = lib.attrByPath ["modules" "software" "git"] false hostVariables;
   modules.software.immich.enable = lib.attrByPath ["modules" "software" "immich"] false hostVariables;
   modules.software.librewolf.enable = lib.attrByPath ["modules" "software" "librewolf"] false hostVariables;
   modules.software.lmstudio.enable = lib.attrByPath ["modules" "software" "lmstudio"] false hostVariables;
-  modules.software.mealie.enable = lib.attrByPath ["modules" "software" "mealie"] false hostVariables;
   modules.software.pocket-id.enable = lib.attrByPath ["modules" "software" "pocket-id"] false hostVariables;
   modules.software.freshrss.enable = lib.attrByPath ["modules" "software" "freshrss"] false hostVariables;
-  modules.software.learninghub.enable = lib.attrByPath ["modules" "software" "learninghub"] false hostVariables;
   modules.software.nixvim.enable = lib.attrByPath ["modules" "software" "nixvim"] false hostVariables;
   modules.software.noisetorch.enable = lib.attrByPath ["modules" "software" "noisetorch"] false hostVariables;
   modules.software.obsidian.enable = lib.attrByPath ["modules" "software" "obsidian"] false hostVariables;
-  modules.software.osu.enable = lib.attrByPath ["modules" "software" "osu"] false hostVariables;
   modules.software.opencloud.enable = lib.attrByPath ["modules" "software" "opencloud"] false hostVariables;
   modules.software.tailscale.enable = lib.attrByPath ["modules" "software" "tailscale"] false hostVariables;
   modules.software.vpn.enable = lib.attrByPath ["modules" "software" "vpn"] false hostVariables;
@@ -58,7 +54,6 @@
   modules.software.sunshine.enable = lib.attrByPath ["modules" "software" "sunshine"] false hostVariables;
   modules.software.vscode.enable = lib.attrByPath ["modules" "software" "vscode"] false hostVariables;
   modules.software.zed.enable = lib.attrByPath ["modules" "software" "zed"] false hostVariables;
-  modules.software.zellij.enable = lib.attrByPath ["modules" "software" "zellij"] false hostVariables;
   modules.software.vaultwarden.enable = lib.attrByPath ["modules" "software" "vaultwarden"] false hostVariables;
   modules.software.ntfy.enable = lib.attrByPath ["modules" "software" "ntfy"] false hostVariables;
   modules.software.backup.enable = lib.attrByPath ["modules" "software" "backup"] false hostVariables;

@@ -1,7 +1,6 @@
 {
   imports = [
     ./collabora.nix
-    ./chessstack.nix
     ./ctf.nix
     ./ctf-browser.nix
     ./lab-domain.nix
@@ -10,14 +9,11 @@
     ./docker.nix
     ./couchdb.nix
     ./fail2ban.nix
-    ./flatpak.nix
     ./git.nix
     ./immich.nix
-    ./lm-studio.nix
     ./librewolf.nix
     ./noisetorch.nix
     ./obsidian.nix
-    ./osu.nix
     ./vscode.nix
     ./tailscale.nix
     ./tor.nix
@@ -30,12 +26,8 @@
     ./spicetify.nix
     ./smart-home.nix
     ./sunshine.nix
-    ./mealie.nix
     ./freshrss.nix
-    ./learninghub.nix
-    ./nixvim.nix
     ./zed.nix
-    ./zellij.nix
     ./vaultwarden.nix
     ./ntfy.nix
     ./backup.nix

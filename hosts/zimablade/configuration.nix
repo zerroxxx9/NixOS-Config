@@ -52,6 +52,19 @@
     options = ["noatime" "nofail" "x-systemd.device-timeout=10"];
   };
 
+  # The eMMC root is only 28G: keep Docker's images/layers on the HDD.
+  virtualisation.docker.daemon.settings.data-root = "/mnt/storage/docker";
+  systemd.services.docker.unitConfig.RequiresMountsFor = ["/mnt/storage"];
+
+  # Keep the small root from filling up with old store paths.
+  nix.optimise.automatic = true;
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 14d";
+  };
+  services.journald.extraConfig = "SystemMaxUse=200M";
+
   systemd.services = lib.genAttrs [
     # infra
     "caddy"
@@ -83,6 +96,7 @@
     "home-assistant"
     "mosquitto"
     "adguardhome"
+    "searx"
   ] (_: { onFailure = ["notify-failure@%n.service"]; });
 
   modules.software.immich = {

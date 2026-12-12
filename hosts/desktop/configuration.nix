@@ -10,8 +10,13 @@
     ./hardware-configuration.nix
   ];
 
-  # Bootloader
-  boot.loader.systemd-boot.enable = true;
+  # Bootloader - lanzaboote (signiertes systemd-boot für Secure Boot)
+  boot.loader.systemd-boot.enable = lib.mkForce false;
+  boot.lanzaboote = {
+    enable = true;
+    pkiBundle = "/var/lib/sbctl";
+    configurationLimit = 5;
+  };
   boot.loader.efi.canTouchEfiVariables = true;
 
   # NTFS 1TB HDD (Toshiba HDWD110), auto-mounted for the desktop user
@@ -178,13 +183,15 @@
     libratbag
     easyeffects
     burpsuite
-    cloudflare-warp
     ethtool
     geary
     claude-code
     orca-slicer
     prismlauncher
     dtrx
+    freecad
+    openscad
+    sbctl
     (unstable.brave.override {
       commandLineArgs = [
         "--enable-features=UseOzonePlatform"

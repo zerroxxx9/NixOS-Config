@@ -45,6 +45,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
+    lanzaboote = {
+      url = "github:nix-community/lanzaboote/v1.2.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs @ {
@@ -131,7 +135,10 @@
         hostVariables = import ./hosts/zimablade/variables.nix;
       };
       desktop = mkNixosConfiguration {
-        modules = [./hosts/desktop];
+        modules = [
+          ./hosts/desktop
+          inputs.lanzaboote.nixosModules.lanzaboote
+        ];
         hostVariables = import ./hosts/desktop/variables.nix;
       };
       thinkpad = mkNixosConfiguration {

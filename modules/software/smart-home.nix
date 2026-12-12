@@ -98,9 +98,12 @@ in {
 
     services.home-assistant = {
       enable = true;
-      extraComponents = ["default_config" "mqtt" "met" "radio_browser" "wake_on_lan" "reolink"];
+      extraComponents = ["default_config" "mqtt" "met" "radio_browser" "wake_on_lan" "reolink" "esphome"];
       config = {
         default_config = {};
+        "scene ui"      = "!include scenes.yaml";
+        "automation ui" = "!include automations.yaml";
+        "script ui"     = "!include scripts.yaml";  
 
         shell_command.desktop_shutdown = lib.mkIf (cfg.desktop.mac != null) (
           "ssh -i ${cfg.desktop.sshKeyFile} -o BatchMode=yes -o StrictHostKeyChecking=accept-new "
@@ -128,6 +131,12 @@ in {
     systemd.services.home-assistant.path = lib.mkIf (cfg.desktop.mac != null) [
       pkgs.openssh
       "/run/wrappers"
+    ];
+
+    systemd.tmpfiles.rules = [
+      "f ${config.services.home-assistant.configDir}/scenes.yaml      0644 hass hass"
+      "f ${config.services.home-assistant.configDir}/automations.yaml 0644 hass hass"
+      "f ${config.services.home-assistant.configDir}/scripts.yaml     0644 hass hass"
     ];
 
     networking.firewall.allowedTCPPorts = [8080 8123];

@@ -26,7 +26,6 @@
   modules.gui.shell.enable = lib.attrByPath ["modules" "gui" "shell"] false hostVariables;
   modules.gui.kinetic-lyrics.enable = lib.attrByPath ["modules" "gui" "kinetic-lyrics"] false hostVariables;
   modules.software.collabora.enable = lib.attrByPath ["modules" "software" "collabora"] false hostVariables;
-  services.homelab.chessstack.enable = lib.attrByPath ["modules" "software" "chessstack"] false hostVariables;
   modules.software.displaylink.enable = lib.attrByPath ["modules" "software" "display-link"] false hostVariables;
   modules.software.distrobox.enable = lib.attrByPath ["modules" "software" "distrobox"] false hostVariables;
   modules.software.docker.enable = lib.attrByPath ["modules" "software" "docker"] false hostVariables;
@@ -37,10 +36,8 @@
   modules.software.git.enable = lib.attrByPath ["modules" "software" "git"] false hostVariables;
   modules.software.immich.enable = lib.attrByPath ["modules" "software" "immich"] false hostVariables;
   modules.software.librewolf.enable = lib.attrByPath ["modules" "software" "librewolf"] false hostVariables;
-  modules.software.lmstudio.enable = lib.attrByPath ["modules" "software" "lmstudio"] false hostVariables;
   modules.software.pocket-id.enable = lib.attrByPath ["modules" "software" "pocket-id"] false hostVariables;
   modules.software.freshrss.enable = lib.attrByPath ["modules" "software" "freshrss"] false hostVariables;
-  modules.software.nixvim.enable = lib.attrByPath ["modules" "software" "nixvim"] false hostVariables;
   modules.software.noisetorch.enable = lib.attrByPath ["modules" "software" "noisetorch"] false hostVariables;
   modules.software.obsidian.enable = lib.attrByPath ["modules" "software" "obsidian"] false hostVariables;
   modules.software.opencloud.enable = lib.attrByPath ["modules" "software" "opencloud"] false hostVariables;
@@ -58,6 +55,7 @@
   modules.software.ntfy.enable = lib.attrByPath ["modules" "software" "ntfy"] false hostVariables;
   modules.software.backup.enable = lib.attrByPath ["modules" "software" "backup"] false hostVariables;
   modules.software.adguard.enable = lib.attrByPath ["modules" "software" "adguard"] false hostVariables;
+  modules.software.tessera.enable = lib.attrByPath ["modules" "software" "tessera"] false hostVariables;
   modules.system.bootanimation.enable = lib.attrByPath ["modules" "systemSettings" "bootanimation"] false hostVariables;
   modules.system.gaming.enable = lib.attrByPath ["modules" "systemSettings" "gaming"] false hostVariables;
   modules.system.nas.enable = lib.attrByPath ["modules" "systemSettings" "nas"] false hostVariables;

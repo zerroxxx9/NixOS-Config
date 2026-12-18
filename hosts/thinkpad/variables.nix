@@ -17,7 +17,6 @@ in
           // {
             noisetorch = true;
             obsidian = true;
-            lmstudio = true;
             tailscale = true;
             vesktop = true;
             spicetify = true;

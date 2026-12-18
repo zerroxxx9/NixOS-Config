@@ -66,3 +66,20 @@ Do not commit:
 - plaintext secret files
 - private SSH keys
 - `~/.config/age/identities/yubikey.txt`
+
+## ZimaBlade host key
+
+The ZimaBlade decrypts with its SSH host key, which must exist before the first
+boot, otherwise agenix cannot decrypt. Generate it beforehand and let
+nixos-anywhere install it:
+
+```bash
+mkdir -p /tmp/zb/etc/ssh && ssh-keygen -t ed25519 -N "" -f /tmp/zb/etc/ssh/ssh_host_ed25519_key
+cp /tmp/zb/etc/ssh/ssh_host_ed25519_key.pub secrets/recipients/zimablade-ssh-host-ed25519.pub
+# rekey so the new host can decrypt (needs the YubiKey):
+RULES=secrets/secrets.nix agenix -r -i ~/.config/age/identities/yubikey.txt   # from repo root
+# install with the key (chmod 600 the private key):
+nix run github:nix-community/nixos-anywhere -- --extra-files /tmp/zb \
+  --flake .#zimablade --target-host root@<IP>
+shred -u /tmp/zb/etc/ssh/ssh_host_ed25519_key
+```

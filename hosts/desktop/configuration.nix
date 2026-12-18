@@ -192,6 +192,7 @@
     freecad
     openscad
     sbctl
+    bambu-studio
     (unstable.brave.override {
       commandLineArgs = [
         "--enable-features=UseOzonePlatform"

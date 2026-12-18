@@ -56,12 +56,14 @@ let
 
   workHost = requiredRecipient "work host SSH public key" ./recipients/work-ssh-host-ed25519.pub;
   homelabHost = requiredRecipient "homelab host SSH public key" ./recipients/homelab-ssh-host-ed25519.pub;
+  # Optional until the key exists: see secrets/README.md ("ZimaBlade host key").
+  zimabladeHost = optionalRecipient ./recipients/zimablade-ssh-host-ed25519.pub;
 in {
   # agenix uses the FILE argument as the rule key. In this repo we invoke it as
   # `agenix -e secrets/<name>.age` from the repo root, so include the `secrets/`
   # prefix in rule keys.
-  "secrets/tailscale-authkey.age".publicKeys = adminRecipients ++ [homelabHost];
-  "secrets/chessstack-env.age".publicKeys = adminRecipients ++ [homelabHost];
+  "secrets/tailscale-authkey.age".publicKeys = adminRecipients ++ [homelabHost] ++ zimabladeHost;
+  "secrets/chessstack-env.age".publicKeys = adminRecipients ++ [homelabHost] ++ zimabladeHost;
   "secrets/wifi-passwords.age".publicKeys = adminRecipients ++ [workHost];
   "secrets/copilot-api-key.age".publicKeys = adminRecipients ++ [workHost];
   "secrets/brave-bookmarks.age".publicKeys = adminRecipients ++ [workHost];

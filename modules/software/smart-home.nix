@@ -98,7 +98,7 @@ in {
 
     services.home-assistant = {
       enable = true;
-      extraComponents = ["default_config" "mqtt" "met" "radio_browser" "wake_on_lan" "reolink" "esphome"];
+      extraComponents = ["default_config" "mqtt" "met" "radio_browser" "wake_on_lan" "reolink" "esphome" "spotify"];
       config = {
         default_config = {};
         "scene ui"      = "!include scenes.yaml";

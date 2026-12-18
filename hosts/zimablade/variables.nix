@@ -44,6 +44,7 @@ in
             ntfy = true;
             backup = true;
             adguard = true;
+            tessera = true;
           };
         systemSettings =
           default.modules.systemSettings

@@ -32,5 +32,6 @@
     ./ntfy.nix
     ./backup.nix
     ./adguard.nix
+    ./tessera.nix
   ];
 }

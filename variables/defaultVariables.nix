@@ -54,6 +54,7 @@
       ntfy = false;
       backup = false;
       adguard = false;
+      tessera = false;
     };
     security = {
       pentest = false;

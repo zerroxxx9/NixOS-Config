@@ -149,7 +149,7 @@
   modules.software.adguard.tailnetIP = "100.121.95.15";
 
   modules.software.proton-exit = {
-    nodes.proton-ch.country = "Switzerland";
+    nodes.proton-ch.country = "Germany";
     lanSubnets = ["192.168.178.0/24"];
     # Sends all AdGuard lookups through Proton. No fallback if the tunnel is down.
     dnsNode = "proton-ch";

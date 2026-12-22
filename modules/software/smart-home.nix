@@ -98,6 +98,20 @@ in {
 
     services.home-assistant = {
       enable = true;
+      package = pkgs.home-assistant.override {
+        packageOverrides = _final: prev: {
+          spotifyaio = prev.spotifyaio.overridePythonAttrs (old: rec {
+            version = "2.1.0";
+            src = pkgs.fetchFromGitHub {
+              owner = "joostlek";
+              repo = "python-spotify";
+              tag = "v${version}";
+              hash = "sha256-bBEhElQO36jDsEt12MI7hfhSV5zCuavkPwB3TcTTqfI=";
+            };
+            doCheck = false;
+          });
+        };
+      };
       extraComponents = ["default_config" "mqtt" "met" "radio_browser" "wake_on_lan" "reolink" "esphome" "spotify"];
       config = {
         default_config = {};

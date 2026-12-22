@@ -146,6 +146,10 @@ in {
       {
         enable = true;
         openFirewall = true;
+        useRoutingFeatures =
+          if cfg.exitNode || cfg.subnetRoutes != []
+          then "server"
+          else "client";
         extraUpFlags =
           [
             "--accept-dns=${

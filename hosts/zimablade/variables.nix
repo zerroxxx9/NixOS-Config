@@ -45,6 +45,7 @@ in
             backup = true;
             adguard = true;
             tessera = true;
+            proton-exit = true;
           };
         systemSettings =
           default.modules.systemSettings

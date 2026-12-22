@@ -56,6 +56,7 @@
   modules.software.backup.enable = lib.attrByPath ["modules" "software" "backup"] false hostVariables;
   modules.software.adguard.enable = lib.attrByPath ["modules" "software" "adguard"] false hostVariables;
   modules.software.tessera.enable = lib.attrByPath ["modules" "software" "tessera"] false hostVariables;
+  modules.software.proton-exit.enable = lib.attrByPath ["modules" "software" "proton-exit"] false hostVariables;
   modules.system.bootanimation.enable = lib.attrByPath ["modules" "systemSettings" "bootanimation"] false hostVariables;
   modules.system.gaming.enable = lib.attrByPath ["modules" "systemSettings" "gaming"] false hostVariables;
   modules.system.nas.enable = lib.attrByPath ["modules" "systemSettings" "nas"] false hostVariables;

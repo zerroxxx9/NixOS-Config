@@ -54,18 +54,17 @@
 
   # The eMMC root is only 28G: keep Docker's images/layers on the HDD.
   virtualisation.docker.daemon.settings.data-root = "/mnt/storage/docker";
-  systemd.services.docker.unitConfig.RequiresMountsFor = ["/mnt/storage"];
 
   # Keep the small root from filling up with old store paths.
   nix.optimise.automatic = true;
   nix.gc = {
     automatic = true;
     dates = "weekly";
-    options = "--delete-older-than 14d";
+    options = lib.mkForce "--delete-older-than 14d";
   };
   services.journald.extraConfig = "SystemMaxUse=200M";
 
-  systemd.services = lib.genAttrs [
+  systemd.services = (lib.genAttrs [
     # infra
     "caddy"
     "acme-lab.zerrox-sec.com"
@@ -97,7 +96,9 @@
     "mosquitto"
     "adguardhome"
     "searx"
-  ] (_: { onFailure = ["notify-failure@%n.service"]; });
+  ] (_: { onFailure = ["notify-failure@%n.service"]; })) // {
+    docker.unitConfig.RequiresMountsFor = ["/mnt/storage"];
+  };
 
   modules.software.immich = {
     mediaLocation = "/mnt/storage/immich";
@@ -146,6 +147,13 @@
   };
 
   modules.software.adguard.tailnetIP = "100.121.95.15";
+
+  modules.software.proton-exit = {
+    nodes.proton-ch.country = "Switzerland";
+    lanSubnets = ["192.168.178.0/24"];
+    # Sends all AdGuard lookups through Proton. No fallback if the tunnel is down.
+    dnsNode = "proton-ch";
+  };
 
   services.smartd.enable = true;
 

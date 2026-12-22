@@ -21,6 +21,7 @@
     ./vesktop.nix
     ./opencloud.nix
     ./paperless-ngx.nix
+    ./proton-exit.nix
     ./protonmail-bridge.nix
     ./pocket-id.nix
     ./spicetify.nix

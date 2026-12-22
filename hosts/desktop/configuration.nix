@@ -56,7 +56,6 @@
         "1.0.0.1#cloudflare-dns.com"
       ];
       DNSSEC = "true";
-      Domains = [ "~." ];
       FallbackDNS = [
         "1.1.1.1"
         "1.0.0.1"
@@ -68,7 +67,6 @@
     enable = false;
     openFirewall = true;
   };
-  environment.etc."resolv.conf".source = lib.mkForce "/run/systemd/resolve/resolv.conf";
 
   age.identityPaths = [ "/var/lib/agenix/desktop-agenix" ];
 
@@ -136,6 +134,13 @@
   };
 
   programs.direnv.enable = true;
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
+    package = pkgs.appimage-run.override {
+      extraPkgs = p: [ p.webkitgtk_4_1 p.libsoup_3 ];
+    };
+  };
   programs.nix-ld.enable = true;
   programs.nix-ld.libraries = with pkgs; [ biome ];
 
@@ -192,7 +197,6 @@
     freecad
     openscad
     sbctl
-    bambu-studio
     (unstable.brave.override {
       commandLineArgs = [
         "--enable-features=UseOzonePlatform"
@@ -221,6 +225,15 @@
   };
 
   modules.software.tailscale.acceptDNS = false;
+
+  services.tailscale.extraSetFlags = [
+    "--exit-node=100.93.125.87"
+    "--exit-node-allow-lan-access"
+  ];
+  environment.shellAliases = {
+    proton-on = "sudo tailscale set --exit-node=proton-ch --exit-node-allow-lan-access";
+    proton-off = "sudo tailscale set --exit-node=";
+  };
 
   system.stateVersion = hostVariables.stateVersion;
 

@@ -112,7 +112,7 @@ in {
           });
         };
       };
-      extraComponents = ["default_config" "mqtt" "met" "radio_browser" "wake_on_lan" "reolink" "esphome" "spotify"];
+      extraComponents = ["default_config" "mqtt" "met" "radio_browser" "wake_on_lan" "reolink" "esphome" "spotify" "wled"];
       config = {
         default_config = {};
         "scene ui"      = "!include scenes.yaml";
